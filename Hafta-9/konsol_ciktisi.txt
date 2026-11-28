@@ -1,0 +1,16 @@
+==========================================================================================
+  Zaman   | rst en jump_en jump_addr | cikis    | beklenen       | durum | aciklama
+==========================================================================================
+     1 ns | 1   0    0        0     | pc =   0 | beklenen =   0 | DOGRU | Asenkron Reset (baslangic)
+    10 ns | 1   0    0        0     | pc =   0 | beklenen =   0 | DOGRU | Asenkron Reset (5 ns kenari sonrasi)
+    17 ns | 0   1    0        0     | pc =   1 | beklenen =   1 | DOGRU | 1. vurus - Ardisil artis (PC + 1)
+    27 ns | 0   1    0        0     | pc =   2 | beklenen =   2 | DOGRU | 2. vurus - Ardisil artis (PC + 1)
+    37 ns | 0   1    0        0     | pc =   3 | beklenen =   3 | DOGRU | 3. vurus - Ardisil artis (PC + 1)
+    47 ns | 0   0    0        0     | pc =   3 | beklenen =   3 | DOGRU | 4. vurus - Duraklatma (en=0, sabit)
+    57 ns | 0   0    0        0     | pc =   3 | beklenen =   3 | DOGRU | 5. vurus - Duraklatma (en=0, sabit)
+    67 ns | 0   1    1       20     | pc =  20 | beklenen =  20 | DOGRU | 6. vurus - Atlama (Jump -> 20)
+    77 ns | 0   1    0       20     | pc =  21 | beklenen =  21 | DOGRU | 7. vurus - Yeni adresten artis
+    87 ns | 0   1    0       20     | pc =  22 | beklenen =  22 | DOGRU | 8. vurus - Yeni adresten artis
+==========================================================================================
+SONUC: Tum testler basarili (0 hata).
+testbench.sv:90: $finish called at 95000 (1ps)
